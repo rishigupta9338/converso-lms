@@ -1,6 +1,6 @@
 "use client";
-import { removeBookmark } from "@/lib/actions/companion.actions";
-import { addBookmark } from "@/lib/actions/companion.actions";
+import { removeBookmark } from "@/lib/actions/companion.action";
+import { addBookmark } from "@/lib/actions/companion.action";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -12,7 +12,7 @@ interface CompanionCardProps {
   subject: string;
   duration: number;
   color: string;
-//   bookmarked: boolean;
+  bookmarked: boolean;
 }
 
 const CompanionCard = ({
@@ -22,23 +22,25 @@ const CompanionCard = ({
   subject,
   duration,
   color,
-//   bookmarked,
+  bookmarked,
 }: CompanionCardProps) => {
-//   const pathname = usePathname();
-//   const handleBookmark = async () => {
-//     if (bookmarked) {
-//       await removeBookmark(id, pathname);
-//     } else {
-//       await addBookmark(id, pathname);
-//     }
-//   };
+  const pathname = usePathname();
+  const handleBookmark = async () => {
+    if (bookmarked) {
+      await removeBookmark(id, pathname);
+    } else {
+      await addBookmark(id, pathname);
+    }
+  };
   return (
     <article className="companion-card" style={{ backgroundColor: color }}>
       <div className="flex justify-between items-center">
         <div className="subject-badge">{subject}</div>
-        <button className="companion-bookmark">
+        <button className="companion-bookmark" onClick={handleBookmark}>
           <Image
-            src="/icons/bookmark.svg"
+            src={
+              bookmarked ? "/icons/bookmark-filled.svg" : "/icons/bookmark.svg"
+            }
             alt="bookmark"
             width={12.5}
             height={15}
