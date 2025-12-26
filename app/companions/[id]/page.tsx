@@ -11,7 +11,7 @@ interface CompanionSessionPageProps {
   };
 }
 
-const CompanionSession = async ({ params }: CompanionSessionPageProps) => {
+export default async function CompanionSession({ params }: CompanionSessionPageProps) {
   const { id } = params;
 
   const companion = await getCompanion(id);
@@ -23,43 +23,19 @@ const CompanionSession = async ({ params }: CompanionSessionPageProps) => {
   const { name, subject, topic, duration } = companion;
 
   return (
-    <main>
-      <article className="flex rounded-border justify-between p-6 max-md:flex-col">
-        <div className="flex items-center gap-2">
-          <div
-            className="size-[72px] flex items-center justify-center rounded-lg max-md:hidden"
-            style={{ backgroundColor: getSubjectColor(subject) }}
-          >
-            <Image
-              src={`/icons/${subject}.svg`}
-              alt={subject}
-              width={35}
-              height={35}
-            />
+    <div>
+      <div>
+        <div>
+          <Image src="" alt="" />
+          <div>
+            <h1>{name}</h1>
+            <p>{subject}</p>
           </div>
-
-          <div className="flex flex-col gap-2">
-            <div className="flex items-center gap-2">
-              <p className="font-bold text-2xl">{name}</p>
-              <div className="subject-badge max-sm:hidden">{subject}</div>
-            </div>
-            <p className="text-lg">{topic}</p>
-          </div>
+          <p>{topic}</p>
         </div>
-
-        <div className="items-start text-2xl max-md:hidden">
-          {duration} minutes
-        </div>
-      </article>
-
-      <CompanionComponent
-        {...companion}
-        companionId={id}
-        userName={user.firstName!}
-        userImage={user.imageUrl!}
-      />
-    </main>
+        <div>{duration} minutes</div>
+      </div>
+      <CompanionComponent />
+    </div>
   );
-};
-
-export default CompanionSession;
+}
