@@ -7,7 +7,9 @@ import Image from "next/image";
 import CompanionComponent from "@/components/CompanionComponent";
 
 interface CompanionSessionPageProps {
-    params: Promise<{ id: string}>;
+  params: {
+    id: string;
+  };
 }
 
 const CompanionSession = async ({ params }: CompanionSessionPageProps) => {
