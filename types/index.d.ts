@@ -1,9 +1,4 @@
-// type User = {
-//   name: string;
-//   email: string;
-//   image?: string;
-//   accountId: string;
-// };
+// ── Enums ──────────────────────────────────────────────────────────────────────
 
 enum Subject {
   maths = "maths",
@@ -17,12 +12,17 @@ enum Subject {
   business = "business",
 }
 
-type Companion = Models.DocumentList<Models.Document> & {
-  $id: string;
+// ── Companion ──────────────────────────────────────────────────────────────────
+
+type Companion = {
+  id: string;
   name: string;
   subject: Subject;
   topic: string;
+  voice: string;
+  style: string;
   duration: number;
+  author: string;
   bookmarked: boolean;
 };
 
@@ -42,16 +42,61 @@ interface GetAllCompanions {
   topic?: string | string[];
 }
 
-interface BuildClient {
-  key?: string;
-  sessionToken?: string;
-}
+// ── User ───────────────────────────────────────────────────────────────────────
 
 interface CreateUser {
   email: string;
   name: string;
   image?: string;
   accountId: string;
+}
+
+// ── Session ────────────────────────────────────────────────────────────────────
+
+interface SessionHistoryRow {
+  id: string;
+  companion_id: string;
+  user_id: string;
+  created_at: string;
+}
+
+interface SessionTranscript {
+  id: string;
+  session_id: string;
+  messages: SavedMessage[];
+  summary: string | null;
+  key_learnings: string[];
+  duration_seconds: number | null;
+  created_at: string;
+}
+
+// ── Messages ──────────────────────────────────────────────────────────────────
+
+interface SavedMessage {
+  role: "user" | "system" | "assistant";
+  content: string;
+}
+
+// ── Vapi message type ─────────────────────────────────────────────────────────
+
+interface Message {
+  type: string;
+  transcriptType?: "partial" | "final";
+  role: "user" | "assistant";
+  transcript: string;
+}
+
+// ── Component props ───────────────────────────────────────────────────────────
+
+interface CompanionComponentProps {
+  companionId: string;
+  subject: string;
+  topic: string;
+  name: string;
+  userName: string;
+  userImage: string;
+  voice: string;
+  style: string;
 }
 
 interface SearchParams {
@@ -65,19 +110,36 @@ interface Avatar {
   className?: string;
 }
 
-
-interface SavedMessage {
-  role: "user" | "system" | "assistant";
-  content: string;
+interface BuildClient {
+  key?: string;
+  sessionToken?: string;
 }
 
-interface CompanionComponentProps {
-  companionId: string;
+// ── Progress ──────────────────────────────────────────────────────────────────
+
+interface UserProgress {
+  user_id: string;
   subject: string;
-  topic: string;
-  name: string;
-  userName: string;
-  userImage: string;
-  voice: string;
-  style: string;
+  total_minutes: number;
+  session_count: number;
+  xp: number;
+  streak_days: number;
+  last_session_at: string | null;
+}
+
+// ── Quiz ──────────────────────────────────────────────────────────────────────
+
+interface QuizQuestion {
+  question: string;
+  options: string[];
+  correct: number;
+  explanation: string;
+}
+
+interface Quiz {
+  id: string;
+  companion_id: string;
+  session_id: string | null;
+  questions: QuizQuestion[];
+  created_at: string;
 }

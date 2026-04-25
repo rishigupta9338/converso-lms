@@ -7,20 +7,26 @@ const Navbar = () => {
     return (
         <nav className="navbar">
             <Link href="/">
-                <div className="flex items-center gap-2.5 cursor-pointer">
+                <div className="flex items-center gap-2.5 cursor-pointer group">
                     <Image
                         src="/images/logo.svg"
-                        alt="logo"
+                        alt="Converso Logo"
                         width={46}
                         height={44}
+                        className="transition-transform duration-300 group-hover:rotate-12"
                     />
+                    <span className="text-xl font-bold tracking-tight max-sm:hidden">
+                        Converso
+                    </span>
                 </div>
             </Link>
-            <div className="flex items-center gap-8">
+            <div className="flex items-center gap-6">
                 <NavItems />
                 <SignedOut>
                     <SignInButton>
-                        <button className="btn-signin">Sign In</button>
+                        <button className="btn-signin">
+                            Sign In
+                        </button>
                     </SignInButton>
                 </SignedOut>
                 <SignedIn>

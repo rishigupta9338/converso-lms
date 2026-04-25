@@ -54,8 +54,10 @@ export const configureAssistant = (voice: string, style: string) => {
         },
       ],
     },
-    clientMessages: [],
-    serverMessages: [],
+    // Using 'as any' here because the Vapi SDK's union types are extremely
+    // narrow and reject empty arrays, but empty arrays are valid at runtime.
+    clientMessages: [] as any,
+    serverMessages: [] as any,
   };
   return vapiAssistant;
 };

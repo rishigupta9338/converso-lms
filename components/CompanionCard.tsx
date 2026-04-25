@@ -1,6 +1,5 @@
 "use client";
-import { removeBookmark } from "@/lib/actions/companion.action";
-import { addBookmark } from "@/lib/actions/companion.action";
+import { removeBookmark, addBookmark } from "@/lib/actions/companion.action";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -12,7 +11,7 @@ interface CompanionCardProps {
   subject: string;
   duration: number;
   color: string;
-  bookmarked: boolean;
+  bookmarked?: boolean;
 }
 
 const CompanionCard = ({
@@ -22,25 +21,32 @@ const CompanionCard = ({
   subject,
   duration,
   color,
-  bookmarked,
+  bookmarked = false,
 }: CompanionCardProps) => {
   const pathname = usePathname();
-  const handleBookmark = async () => {
+
+  const handleBookmark = async (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
     if (bookmarked) {
       await removeBookmark(id, pathname);
     } else {
       await addBookmark(id, pathname);
     }
   };
+
   return (
-    <article className="companion-card" style={{ backgroundColor: color }}>
+    <article className="companion-card" style={{ borderTop: `3px solid ${color}` }}>
+      {/* ── Header row ──────────────────── */}
       <div className="flex justify-between items-center">
         <div className="subject-badge">{subject}</div>
-        <button className="companion-bookmark" onClick={handleBookmark}>
+        <button
+          className="companion-bookmark"
+          onClick={handleBookmark}
+          aria-label={bookmarked ? "Remove bookmark" : "Add bookmark"}
+        >
           <Image
-            src={
-              bookmarked ? "/icons/bookmark-filled.svg" : "/icons/bookmark.svg"
-            }
+            src={bookmarked ? "/icons/bookmark-filled.svg" : "/icons/bookmark.svg"}
             alt="bookmark"
             width={12.5}
             height={15}
@@ -48,23 +54,25 @@ const CompanionCard = ({
         </button>
       </div>
 
-      <h2 className="text-2xl font-bold">{name}</h2>
-      <p className="text-sm">{topic}</p>
-      <div className="flex items-center gap-2">
-        <Image
-          src="/icons/clock.svg"
-          alt="duration"
-          width={13.5}
-          height={13.5}
-        />
-        <p className="text-sm">{duration} minutes</p>
+      {/* ── Content ─────────────────────── */}
+      <div className="flex flex-col gap-1.5">
+        <h2 className="text-2xl font-bold leading-tight">{name}</h2>
+        <p className="text-sm text-muted-foreground line-clamp-2">{topic}</p>
       </div>
 
-      <Link href={`/companions/${id}`} className="w-full">
-        <button className="btn-primary w-full justify-center">
-          Launch Lesson
-        </button>
-      </Link>
+      {/* ── Footer ──────────────────────── */}
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-2 text-muted-foreground">
+          <Image src="/icons/clock.svg" alt="duration" width={14} height={14} />
+          <p className="text-sm">{duration} mins</p>
+        </div>
+
+        <Link href={`/companions/${id}`}>
+          <button className="btn-primary text-sm py-2 px-4">
+            Launch →
+          </button>
+        </Link>
+      </div>
     </article>
   );
 };

@@ -1,6 +1,6 @@
-import {getAllCompanions} from "@/lib/actions/companion.action";
+import { getAllCompanions } from "@/lib/actions/companion.action";
 import CompanionCard from "@/components/CompanionCard";
-import {getSubjectColor} from "@/lib/utils";
+import { getSubjectColor } from "@/lib/utils";
 import SearchInput from "@/components/SearchInput";
 import SubjectFilter from "@/components/SubjectFilter";
 
@@ -13,15 +13,20 @@ const CompanionsLibrary = async ({ searchParams }: SearchParams) => {
 
     return (
         <main>
-            <section className="flex justify-between gap-4 max-sm:flex-col">
-                <h1>Companion Library</h1>
-                <div className="flex gap-4">
+            <section className="flex justify-between gap-4 max-sm:flex-col animate-fade-in-up">
+                <div className="flex flex-col gap-1">
+                    <h1>Companion Library</h1>
+                    <p className="text-muted-foreground text-sm">
+                        Browse {companions.length} companions across all subjects
+                    </p>
+                </div>
+                <div className="flex gap-3 items-center">
                     <SearchInput />
                     <SubjectFilter />
                 </div>
             </section>
-            <section className="companions-grid">
-                {companions.map((companion) => (
+            <section className="companions-grid animate-fade-in-up animation-delay-200">
+                {companions.map((companion, index) => (
                     <CompanionCard
                         key={companion.id}
                         {...companion}

@@ -1,8 +1,6 @@
-
 import {
   Table,
   TableBody,
-  TableCaption,
   TableCell,
   TableHead,
   TableHeader,
@@ -11,7 +9,6 @@ import {
 import { cn, getSubjectColor } from "@/lib/utils";
 import Link from "next/link";
 import Image from "next/image";
-
 
 interface Companion {
   id: string;
@@ -30,34 +27,41 @@ interface CompanionsListProps {
 const CompanionsList = ({ title, companions, classNames }: CompanionsListProps) => {
   return (
     <article className={cn('companion-list', classNames)}>
-      <h2 className="font-bold text-3xl">{title}</h2>
+      <h2 className="font-bold text-2xl">{title}</h2>
 
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead className="text-lg w-2/3">Lessons</TableHead>
-            <TableHead className="text-lg">Subject</TableHead>
-            <TableHead className="text-lg text-right">Duration</TableHead>
+            <TableHead className="text-sm font-semibold text-muted-foreground w-2/3">Lesson</TableHead>
+            <TableHead className="text-sm font-semibold text-muted-foreground">Subject</TableHead>
+            <TableHead className="text-sm font-semibold text-muted-foreground text-right">Duration</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
-          {companions?.filter(Boolean).map(({ id, subject, name, topic, duration }) => (
-            <TableRow key={id}>
+          {companions?.filter(Boolean).map(({ id, subject, name, topic, duration }, index) => (
+            <TableRow
+              key={id}
+              className="group transition-colors duration-200 hover:bg-black/[0.02] cursor-pointer"
+            >
               <TableCell>
                 <Link href={`/companions/${id}`}>
-                  <div className="flex items-center gap-2">
-                    <div className="size-[72px] flex items-center justify-center rounded-lg max-md:hidden" style={{ backgroundColor: getSubjectColor(subject) }}>
+                  <div className="flex items-center gap-3">
+                    <div
+                      className="size-[56px] flex items-center justify-center rounded-xl max-md:hidden transition-transform duration-200 group-hover:scale-105"
+                      style={{ backgroundColor: getSubjectColor(subject) }}
+                    >
                       <Image
                         src={`/icons/${subject}.svg`}
                         alt={subject}
-                        width={35}
-                        height={35} />
+                        width={28}
+                        height={28}
+                      />
                     </div>
-                    <div className="flex flex-col gap-2">
-                      <p className="font-bold text-2xl">
+                    <div className="flex flex-col gap-0.5">
+                      <p className="font-bold text-lg group-hover:text-accent-orange transition-colors duration-200">
                         {name}
                       </p>
-                      <p className="text-lg">
+                      <p className="text-sm text-muted-foreground line-clamp-1">
                         {topic}
                       </p>
                     </div>
@@ -68,7 +72,7 @@ const CompanionsList = ({ title, companions, classNames }: CompanionsListProps) 
                 <div className="subject-badge w-fit max-md:hidden">
                   {subject}
                 </div>
-                <div className="flex items-center justify-center rounded-lg w-fit p-2 md:hidden" style={{ backgroundColor: getSubjectColor(subject) }}>
+                <div className="flex items-center justify-center rounded-xl w-fit p-2 md:hidden" style={{ backgroundColor: getSubjectColor(subject) }}>
                   <Image
                     src={`/icons/${subject}.svg`}
                     alt={subject}
@@ -79,9 +83,9 @@ const CompanionsList = ({ title, companions, classNames }: CompanionsListProps) 
               </TableCell>
               <TableCell>
                 <div className="flex items-center gap-2 w-full justify-end">
-                  <p className="text-2xl">
-                    {duration} {' '}
-                    <span className="max-md:hidden">mins</span>
+                  <p className="text-lg font-medium">
+                    {duration}{' '}
+                    <span className="max-md:hidden text-muted-foreground font-normal text-sm">mins</span>
                   </p>
                   <Image src="/icons/clock.svg" alt="minutes" width={14} height={14} className="md:hidden" />
                 </div>
@@ -90,6 +94,13 @@ const CompanionsList = ({ title, companions, classNames }: CompanionsListProps) 
           ))}
         </TableBody>
       </Table>
+
+      {(!companions || companions.filter(Boolean).length === 0) && (
+        <div className="empty-state">
+          <span className="empty-state-icon">📭</span>
+          <p>Nothing here yet</p>
+        </div>
+      )}
     </article>
   )
 }
